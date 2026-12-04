@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الاختبار التشخيصي</title>
+<meta name="description" content="اختبار تشخيصي قصير قبل الدرس: عشرون سؤالاً ثم المسار المناسب">
+<meta name="theme-color" content="#f3f7fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="common.css">
+</head>
+<body data-mode="pretest">
+<div class="deco" id="deco" aria-hidden="true"></div>
+<main class="wrap">
+
+  <header class="top">
+    <p class="brand" data-brand></p>
+    <button class="icon-btn" id="mute" type="button"></button>
+  </header>
+
+  <!-- start -->
+  <section id="start" aria-labelledby="s-title">
+    <div class="hero">
+      <span class="emoji big" id="s-emoji" aria-hidden="true"></span>
+      <p class="kicker" id="s-kicker"></p>
+      <h1 class="h1" id="s-title"></h1>
+      <p class="lead" id="s-lead"></p>
+    </div>
+    <div class="hello">
+      <span class="who emoji" id="s-who" aria-hidden="true"></span>
+      <p class="bubble" id="s-hello"></p>
+    </div>
+    <ul class="facts" id="s-facts"></ul>
+    <button class="btn block" id="go" type="button">ابدأ الاختبار <span class="arrow" aria-hidden="true">←</span></button>
+    <p class="note">بلا تسجيل دخول، ولا تُرسل إجاباتك إلى أي مكان.</p>
+  </section>
+
+  <!-- one question per screen -->
+  <section id="quiz" hidden>
+    <div class="progress" aria-hidden="true">
+      <div class="progress-row"><span id="q-count"></span><span id="q-points"></span></div>
+      <div class="track"><div class="fill" id="q-fill"></div><span class="rider emoji" id="q-rider"></span></div>
+    </div>
+    <article class="card q-card" id="q-card">
+      <div class="q-meta">
+        <span class="pill" id="q-level"></span>
+        <button class="listen" id="listen" type="button" hidden></button>
+      </div>
+      <h2 class="stem" id="stem" tabindex="-1"></h2>
+      <div class="options" id="options" role="group" aria-labelledby="stem"></div>
+    </article>
+    <div class="sheet" id="sheet" hidden aria-live="polite">
+      <div class="sheet-head"><span class="badge" id="fb-badge"></span><span class="t-ok" id="fb-title"></span></div>
+      <p id="fb-text"></p>
+      <button class="btn block small" id="next" type="button"><span id="next-label">التالي</span> <span class="arrow" aria-hidden="true">←</span></button>
+    </div>
+  </section>
+
+  <!-- result -->
+  <section id="result" hidden aria-labelledby="r-title" class="stack">
+    <h1 class="sr-only" id="r-title">النتيجة</h1>
+    <div class="ring" role="img" id="r-ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="bgc" cx="100" cy="100" r="86"/><circle class="fg" id="r-arc" cx="100" cy="100" r="86"/></svg>
+      <div class="num" aria-hidden="true"><b id="r-score">٠</b><span>من ١٠٠</span></div>
+    </div>
+    <div class="card path-hero" id="r-path">
+      <span class="emoji" aria-hidden="true" id="r-emoji"></span>
+      <span class="pill" id="r-label"></span>
+      <h2 id="r-name"></h2>
+      <p id="r-say"></p>
+    </div>
+    <button class="btn block book-btn" id="r-book" type="button"><span id="r-book-main"></span><small id="r-book-sub"></small></button>
+    <ul class="paths" id="r-paths" aria-label="المسارات الثلاثة"></ul>
+    <details class="teacher" id="r-teacher" hidden>
+      <summary>للمعلم: ما يحتاج إلى مراجعة</summary>
+      <ul id="r-missed"></ul>
+    </details>
+    <button class="btn block ghost" id="again" type="button">أعد الاختبار</button>
+  </section>
+
+</main>
+<noscript><p class="noscript">يحتاج الاختبار إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

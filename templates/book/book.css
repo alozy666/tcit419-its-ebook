@@ -1,0 +1,188 @@
+@charset "utf-8";
+/* "Bright flat": the default look of the book's pages.
+   A light page, white cards with a thin coloured top border, one bold primary colour and a secondary one,
+   sans-serif Arabic (a heading face and a body face), a row of tab-like pills at the top of every page,
+   numbered section chips, tiles for links, flat emoji icons. build_book_pages.py replaces each colour token
+   (a name between two pairs of at-signs) with a colour made from identity.palette, the font tokens with the
+   families of identity.fonts, and the fonts token with @font-face rules when font files are embedded.
+   Rules of calibre's e-book viewer (seen in its window; a normal browser does not show them):
+   - colours sit on .page and its boxes, never on html or body (the viewer paints body with its own colours);
+     every box with a background sets its own text colour; link colours are pinned (html > body .page ...);
+   - no direction / unicode-bidi here: the direction is dir="rtl" in the HTML (EPUBCheck CSS-001);
+   - the viewer shows pages in quirks mode: every table is told to take the size of the text around it;
+   - no overflow: hidden on a box that may be taller than a column (it is never split, its foot is cut off);
+   - an inline link aligned top/bottom/sub/super opens as a footnote popup: rows of links are flex boxes;
+   - headings never stay alone at the foot of a column: break-after: avoid. */
+/*@@FONTS@@*/
+
+body { font-family: @@BODY@@; line-height: 1.75; margin: 0; padding: 0; }
+.page { color: @@text@@; background-color: @@bg@@; }
+.screen { color: @@text@@; background-color: @@bg@@; padding: 0.9em 1em 1.2em; min-height: 95vh; box-sizing: border-box; }
+.screen + .screen { break-before: page; page-break-before: always; }
+.screen.mid { padding-top: 8vh; }
+.screen.long { min-height: 0; padding-bottom: 0; display: flow-root; }
+h1, h2, h3, .btn, .tab, .tile b, .eyebrow, th, summary, .sec, .lbl { font-family: @@HEAD@@; font-weight: 700; }
+img { max-width: 100%; height: auto; }
+table { font-size: 1em; line-height: inherit; font-weight: inherit; font-style: inherit; }
+h1, h2, h3, .head, .tabs { break-after: avoid; }
+p { margin: 0.3em 0; }
+
+/* ---- the tab row at the top of every page (flex pills; the page you are on is not a link) */
+.tabs { display: flex; flex-wrap: wrap; margin: 0 0 0.8em; padding: 0.25em; background-color: @@surface@@; color: @@ink@@; border-radius: 0.8em; border: 0.06em solid @@line@@; }
+.tab { display: block; flex: 1 1 auto; text-align: center; color: @@ink@@; background-color: @@surface@@; border-radius: 0.6em; padding: 0.15em 0.6em 0.2em; margin: 0.12em; font-size: 1.05em; line-height: 1.7; text-decoration: none; }
+html > body .page a.tab:link, html > body .page a.tab:visited { color: @@ink@@ !important; }
+.tab.on { color: @@accent_ink@@; background-color: @@accent@@; }
+
+/* ---- the page header: an emoji tile beside the page's name */
+.head { display: flex; align-items: center; color: @@ink@@; background-color: @@surface@@; border-top: 0.3em solid @@accent@@; border-radius: 0.9em; padding: 0.8em 1em; margin: 0 0 0.8em; }
+.head.alt { border-top-color: @@accent2@@; }
+.icon { display: block; flex: none; width: 2.2em; height: 2.2em; line-height: 2.2em; text-align: center; font-size: 1.9em; color: @@ink@@; background-color: @@accent_soft@@; border-radius: 0.45em; margin-inline-end: 0.5em; }
+.head.alt .icon { background-color: @@accent2_soft@@; }
+.head .txt { flex: 1; min-width: 0; }
+.eyebrow { margin: 0; color: @@accent_text@@; font-size: 1em; line-height: 1.6; }
+.head.alt .eyebrow { color: @@accent2_text@@; }
+h1 { margin: 0; color: @@ink@@; font-size: 2.5em; line-height: 1.3; }
+.lead { margin: 0.15em 0 0; color: @@muted@@; font-size: 1.3em; line-height: 1.6; }
+
+/* ---- the cover */
+.cover { padding-top: 6vh; }
+.stripes { display: flex; margin: 0 0 1.4em; }
+.stripes span { display: block; flex: 1; height: 0.5em; margin: 0 0.15em; border-radius: 0.25em; background-color: @@accent@@; }
+.stripes span.b { background-color: @@accent2@@; }
+.stripes span.c { background-color: @@accent_soft@@; }
+.cover .icon { width: 2.4em; height: 2.4em; line-height: 2.4em; font-size: 3.2em; margin: 0 0 0.3em; }
+.cover h1 { font-size: 3.2em; line-height: 1.25; }
+.cover .eyebrow { font-size: 1.25em; margin-bottom: 0.2em; }
+.cover .lead { font-size: 1.45em; }
+
+/* ---- numbered sections */
+h2 { display: flex; align-items: center; color: @@text@@; font-size: 1.7em; line-height: 1.4; margin: 0.6em 0 0.4em; }
+.screen > h2:first-child { margin-top: 0.1em; }
+.sec { display: block; flex: none; width: 1.55em; height: 1.55em; line-height: 1.55em; text-align: center; color: @@accent_ink@@; background-color: @@accent@@; border-radius: 0.4em; font-size: 0.8em; margin-inline-end: 0.45em; }
+.tag { display: inline-block; vertical-align: middle; color: @@ink@@; background-color: @@accent2_soft@@; border-radius: 0.35em; padding: 0 0.5em; margin-inline-start: 0.4em; font-size: 0.6em; line-height: 1.8; }
+
+/* ---- cards */
+.card { color: @@ink@@; background-color: @@surface@@; border-top: 0.22em solid @@accent@@; border-radius: 0.8em; padding: 0.7em 1em 0.8em; margin: 0.6em 0 0; }
+.card.alt { border-top-color: @@accent2@@; }
+.card p { color: @@ink@@; font-size: 1.4em; line-height: 1.75; }
+.card .lbl { color: @@accent_text@@; font-size: 1.05em; margin: 0.55em 0 0; }
+.card .lbl:first-child { margin-top: 0; }
+.card .big { font-size: 1.6em; line-height: 1.55; font-weight: 700; }
+.card.info p { font-size: 1.22em; margin: 0.1em 0; }
+.goal { color: @@ink@@; background-color: @@surface@@; border: 0.12em solid @@accent@@; border-radius: 0.8em; padding: 0.8em 1em; margin: 0.6em 0 0; }
+.goal p { margin: 0; color: @@ink@@; font-size: 1.65em; font-weight: 700; line-height: 1.8; }
+.facts { display: flex; flex-wrap: wrap; margin: 0.5em 0 0; }
+.facts span { display: block; color: @@ink@@; background-color: @@accent2_soft@@; border-radius: 0.45em; padding: 0.05em 0.75em; margin: 0.15em; margin-inline-start: 0; margin-inline-end: 0.35em; font-size: 1.2em; line-height: 1.8; }
+
+/* ---- what the character says: a flat line with an icon tile (a press plays the voice when the script runs) */
+.say { display: flex; align-items: center; color: @@ink@@; background-color: @@accent2_soft@@; border-radius: 0.8em; padding: 0.55em 0.9em; margin: 0.6em 0 0; }
+.say .icon { width: 1.9em; height: 1.9em; line-height: 1.9em; font-size: 1.6em; background-color: @@surface@@; }
+.say .txt { flex: 1; min-width: 0; }
+.say .who { margin: 0; color: @@accent2_text@@; font-size: 0.95em; line-height: 1.5; font-weight: 700; }
+.say .line { margin: 0; color: @@ink@@; font-size: 1.5em; line-height: 1.65; }
+.voice { display: block; width: 100%; max-width: 18em; height: 2.2em; margin: 0.3em 0 0; }
+.play { display: none; }
+.js .say.has-voice { cursor: pointer; }
+.js .say.has-voice .voice { display: none; }
+.js .say.has-voice .play { display: inline-block; color: @@accent_ink@@; background-color: @@accent@@; border-radius: 0.35em; padding: 0 0.45em; margin-inline-start: 0.4em; font-size: 0.75em; line-height: 1.7; }
+.js .say.novoice .voice { display: block; }
+.js .say.novoice .play { display: none; }
+.say.speaking { box-shadow: 0 0 0 0.15em @@accent2@@; }
+
+/* ---- tables: white, a coloured top border, tinted header (no overflow: hidden) */
+table.grid { border-collapse: separate; border-spacing: 0; width: 100%; margin: 0.5em 0 0; color: @@ink@@; background-color: @@surface@@; border-top: 0.22em solid @@accent@@; border-radius: 0.7em; }
+.grid th { color: @@ink@@; background-color: @@accent_soft@@; padding: 0.35em 0.7em; text-align: start; font-size: 1.05em; }
+.grid td { color: @@ink@@; padding: 0.4em 0.7em; font-size: 1.35em; line-height: 1.65; border-top: 0.06em solid @@line@@; vertical-align: middle; }
+.grid tr:nth-child(2) td { border-top: none; }
+.grid tr:last-child > :first-child { border-end-start-radius: 0.7em; }
+.grid tr:last-child > :last-child { border-end-end-radius: 0.7em; }
+.grid tr { break-inside: avoid; }
+.grid.rows th { width: 34%; border-top: 0.06em solid @@line@@; vertical-align: top; }
+.grid.rows tr:first-child th, .grid.rows tr:first-child td { border-top: none; }
+.grid.small td { font-size: 1.2em; padding: 0.3em 0.55em; }
+.grid.small th { font-size: 1em; padding: 0.3em 0.55em; }
+.grid .c { text-align: center; white-space: nowrap; }
+.grid .tag { font-size: 0.72em; }
+.sub { display: block; color: @@muted@@; font-size: 0.78em; line-height: 1.6; }
+.num { display: block; flex: none; width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center; border-radius: 0.4em; color: @@accent_ink@@; background-color: @@accent@@; font-family: @@HEAD@@; font-weight: 700; margin-inline-end: 0.5em; }
+
+/* ---- numbered steps and the two roles */
+.steps { list-style: none; margin: 0.5em 0 0; padding: 0.2em 0; color: @@ink@@; background-color: @@surface@@; border-top: 0.22em solid @@accent2@@; border-radius: 0.8em; }
+.steps li { display: flex; align-items: flex-start; color: @@ink@@; padding: 0.4em 0.9em; font-size: 1.5em; line-height: 1.65; border-top: 0.06em solid @@line@@; break-inside: avoid; }
+.steps li:first-child { border-top: none; }
+.steps .num { margin-top: 0.12em; background-color: @@accent2@@; color: @@accent2_ink@@; }
+.role { color: @@ink@@; background-color: @@surface@@; border-top: 0.22em solid @@accent@@; border-radius: 0.8em; padding: 0.55em 1em 0.65em; margin: 0 0 0.7em; break-inside: avoid; }
+.role.alt { border-top-color: @@accent2@@; }
+.role .lbl { margin: 0; color: @@accent_text@@; font-size: 1.25em; }
+.role.alt .lbl { color: @@accent2_text@@; }
+.role ul { margin: 0.2em 0 0; padding: 0; padding-inline-start: 1.2em; }
+.role li { color: @@ink@@; font-size: 1.4em; line-height: 1.7; }
+
+/* ---- the primary button and the code to scan beside it */
+.launch { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; margin: 0.9em 0 0; }
+.btn { display: block; flex: none; color: @@accent_ink@@; background-color: @@accent@@; border-radius: 0.7em; padding: 0.3em 1.4em 0.4em; margin: 0.4em 0.7em; font-size: 1.75em; line-height: 1.6; text-decoration: none; text-align: center; }
+html > body .page a.btn:link, html > body .page a.btn:visited { color: @@accent_ink@@ !important; }
+.qr { flex: none; color: #000000; background-color: #FFFFFF; border: 0.08em solid @@line@@; border-radius: 0.7em; padding: 0.5em 0.5em 0.2em; margin: 0.4em 0.7em; text-align: center; }
+.qr img { display: block; width: 8.5em; height: 8.5em; margin: 0 auto; }
+.qr p { margin: 0.1em 0 0; color: #000000; font-size: 0.95em; line-height: 1.6; }
+.soon { color: @@ink@@; background-color: @@bad_soft@@; border-radius: 0.7em; padding: 0.5em 1em; margin: 0.8em 0 0; font-size: 1.15em; text-align: center; }
+.note { text-align: center; color: @@text@@; font-size: 1.35em; margin: 0.8em 0 0; }
+html > body .page .note a:link, html > body .page .note a:visited { color: @@accent_text@@ !important; }
+
+/* ---- tiles: links laid out as a grid (flex rows, never inline links aligned top or bottom) */
+.tiles { display: flex; flex-wrap: wrap; margin: 0.5em -0.25em 0; }
+.tile { display: flex; align-items: center; flex: 1 1 40%; min-width: 0; color: @@ink@@; background-color: @@surface@@; border-top: 0.2em solid @@accent@@; border-radius: 0.7em; padding: 0.45em 0.7em; margin: 0.25em; text-decoration: none; break-inside: avoid; }
+.tile.alt { border-top-color: @@accent2@@; }
+.tile.wide { flex-basis: 90%; }
+html > body .page a.tile:link, html > body .page a.tile:visited { color: @@ink@@ !important; }
+.tile .icon { width: 1.8em; height: 1.8em; line-height: 1.8em; font-size: 1.35em; margin-inline-end: 0.45em; }
+.tile.alt .icon { background-color: @@accent2_soft@@; }
+.tile .txt { flex: 1; min-width: 0; }
+.tile b { display: block; color: @@ink@@; font-size: 1.3em; line-height: 1.5; }
+.tile small { display: block; color: @@muted@@; font-size: 1em; line-height: 1.5; }
+.tile.go { color: @@accent_ink@@; background-color: @@accent@@; }
+html > body .page a.tile.go:link, html > body .page a.tile.go:visited { color: @@accent_ink@@ !important; }
+.tile.go b, .tile.go small { color: @@accent_ink@@; }
+.tile.mine { background-color: @@ok_soft@@; box-shadow: 0 0 0 0.14em @@ok@@; }
+.tile.dim { opacity: 0.5; }
+
+/* ---- the score box (shown by the script); the three path tiles always work without it */
+.scorebox { display: flex; align-items: center; justify-content: center; margin: 0.7em 0 0; }
+.scorebox[hidden], .scorehint[hidden] { display: none; }
+.scorebox input { width: 3.2em; color: @@ink@@; background-color: #FFFFFF; border: 0.1em solid @@accent@@; border-radius: 0.5em; padding: 0.1em 0.2em; margin: 0 0.4em; font-family: inherit; font-size: 2em; font-weight: 700; line-height: 1.5; text-align: center; }
+.scorebox button { color: @@ink@@; background-color: @@surface@@; border: 0.08em solid @@line@@; border-radius: 0.5em; width: 2.2em; height: 2.2em; font-family: inherit; font-size: 1.4em; font-weight: 700; line-height: 1; cursor: pointer; }
+.scorehint { color: @@muted@@; font-size: 1.15em; text-align: center; margin: 0.3em 0 0; }
+
+/* ---- a question with feedback, without a script: each answer is a <details> */
+.question { color: @@text@@; font-family: @@HEAD@@; font-size: 1.75em; font-weight: 700; margin: 0.3em 0 0.4em; }
+.opt { color: @@ink@@; background-color: @@surface@@; border: 0.08em solid @@line@@; border-radius: 0.7em; padding: 0.2em 0.9em 0.3em; margin: 0 0 0.45em; }
+.opt summary { color: @@ink@@; cursor: pointer; font-size: 1.5em; line-height: 1.7; }
+.opt .fb { color: @@ink@@; font-size: 1.35em; line-height: 1.75; margin: 0 0 0.2em; padding-top: 0.2em; border-top: 0.06em solid @@line@@; }
+.opt.right[open] { background-color: @@ok_soft@@; border-color: @@ok@@; }
+.opt.retry[open] { background-color: @@bad_soft@@; border-color: @@bad@@; }
+
+/* ---- the textbook page, the references */
+.shot { text-align: center; margin: 0.4em 0 0; }
+.shot img { max-height: 78vh; width: auto; border: 0.08em solid @@line@@; border-radius: 0.5em; box-sizing: border-box; }
+.source { color: @@muted@@; font-size: 1em; text-align: center; margin: 0.5em 0 0; }
+.refs { color: @@ink@@; background-color: @@surface@@; border-top: 0.22em solid @@accent@@; border-radius: 0.8em; padding: 0.6em 1em 0.2em; margin: 0.4em 0 0.6em; }
+.refs .ref { color: @@ink@@; font-size: 1.05em; line-height: 1.7; margin: 0 0 0.1em; padding-inline-start: 1.6em; text-indent: -1.6em; text-align: left; overflow-wrap: anywhere; }
+.refs .use { color: @@muted@@; font-size: 1.05em; margin: 0 0 0.6em; }
+html > body .page .refs a:link, html > body .page .refs a:visited { color: @@link@@ !important; }
+.web { overflow-wrap: anywhere; }
+
+/* ---- a shorter window: every size is in em, so the whole page shrinks with the window's height (a step every
+   40px) and each screen still fits its column; the reader's own font size stays the base. A phone: by width. */
+@media (max-height: 1000px) { .page { font-size: 0.96em; } }
+@media (max-height: 960px) { .page { font-size: 0.92em; } }
+@media (max-height: 920px) { .page { font-size: 0.88em; } }
+@media (max-height: 880px) { .page { font-size: 0.84em; } }
+@media (max-height: 840px) { .page { font-size: 0.80em; } }
+@media (max-height: 800px) { .page { font-size: 0.76em; } }
+@media (max-height: 760px) { .page { font-size: 0.72em; } }
+@media (max-height: 720px) { .page { font-size: 0.68em; } }
+@media (max-height: 680px) { .page { font-size: 0.64em; } }
+@media (max-height: 640px) { .page { font-size: 0.60em; } }
+@media (max-height: 600px) { .page { font-size: 0.56em; } }
+@media (max-height: 560px) { .page { font-size: 0.52em; } }
+@media (max-width: 560px) { .screen { font-size: 0.76em; } }

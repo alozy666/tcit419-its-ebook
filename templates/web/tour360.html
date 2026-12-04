@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جولة 360</title>
+<meta name="description" content="جولة 360: قف في الوسط والتفت حولك، واضغط على كل محطة لتجيب عن سؤالها">
+<meta name="theme-color" content="#f3f7fb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="tour360.css">
+</head>
+<body class="tour">
+<div id="scene-host" aria-hidden="true"></div>
+
+<!-- heads-up layer over the 3D scene -->
+<header class="tour-top">
+  <p class="brand" data-brand></p>
+  <p class="count" id="count" aria-live="polite"></p>
+  <button class="icon-btn" id="mute" type="button"></button>
+</header>
+<div class="radar" id="radar" hidden aria-hidden="true">
+  <svg viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="46" class="r-bg"/>
+    <path d="M50 50 L28 8 A46 46 0 0 1 72 8 Z" class="r-cone"/>
+    <g id="r-dots"></g>
+    <circle cx="50" cy="50" r="5" class="r-me"/>
+  </svg>
+</div>
+<p class="hint" id="hint" hidden>اسحب الشاشة أو حرّك الجوال لتلتفت، ثم اضغط على المحطة.</p>
+<nav class="dock" id="dock" hidden aria-label="المحطات"></nav>
+<div class="loading" id="loading" hidden><span class="spinner" aria-hidden="true"></span><span>نجهّز المكان…</span></div>
+
+<!-- fallback without 3D: the same stations as cards -->
+<main class="wrap flat" id="flat" hidden>
+  <div class="hero">
+    <span class="emoji big" id="f-emoji" aria-hidden="true"></span>
+    <p class="kicker" id="f-kicker"></p>
+    <h1 class="h1" id="f-title"></h1>
+    <p class="lead" id="f-note"></p>
+  </div>
+  <div class="cards" id="f-cards"></div>
+</main>
+
+<!-- intro -->
+<div class="overlay intro" id="intro">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="i-title">
+    <span class="emoji big" id="i-emoji" aria-hidden="true"></span>
+    <p class="kicker dark" id="i-kicker"></p>
+    <h1 id="i-title"></h1>
+    <p id="i-lead"></p>
+    <ol class="how" id="i-how"></ol>
+    <button class="btn block" id="go" type="button">ابدأ الجولة <span class="arrow" aria-hidden="true">←</span></button>
+  </div>
+</div>
+
+<section id="missing" hidden class="wrap"><div class="card center"><h1 style="font-size:24px">لا توجد جولة لهذا المسار</h1><p>افتح الرابط من الكتاب كما هو.</p></div></section>
+
+<noscript><p class="noscript">تحتاج الجولة إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="tour360.js"></script>
+</body>
+</html>
