@@ -18,8 +18,9 @@
 ## التثبيت
 1. نزّل ملف `tcit419-its-ebook.zip` من قسم **Releases** في هذه الصفحة.
 2. ثبّت السكل بإحدى طريقتين:
-   - في تطبيق Claude: **Settings ← Capabilities ← Skills ← Upload skill**، واختر الملف.
-   - أو فكّ الضغط إلى المجلد `C:\Users\<اسمك>\.claude\skills\tcit419-its-ebook\`.
+   - **الأضمن لتبويب Code:** افتح المجلد `%USERPROFILE%\.claude\skills` (الصقه في شريط عنوان مستكشف الملفات، وأنشئ مجلد `skills` إن لم يكن موجوداً)، وفكّ ضغط الملف داخله. يجب أن يصير المسار `...\.claude\skills\tcit419-its-ebook\SKILL.md`. ثم أعد فتح تطبيق Claude.
+   - أو من التطبيق: من الشريط الجانبي **Customize ← Skills**، ثم زر **+** ← **Create skill** ← **Upload a skill**، واختر ملف ZIP كما هو بلا فك. يحتاج أن يكون خيار **Code execution and file creation** (أو **Create and edit files**) مفعّلاً في **Settings ← Capabilities**.
+   - للتأكد: في تبويب Code اسأل Claude «هل سكل tcit419-its-ebook متاح؟».
 3. افتح تبويب **Code**، واختر مجلداً فارغاً لمشروعك، ثم اكتب:
    > ابدأ مشروع TCIT419
 
